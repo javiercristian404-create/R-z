@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Celulares R-z - Compra, venta y cambio de smartphones. Los mejores precios en iPhones, Samsung, Xiaomi y más.">
+    <meta name="keywords" content="celulares, smartphones, compra, venta, cambio, iPhone, Samsung, Xiaomi">
+    <title>Celulares R-z - Compra, Venta y Cambio de Smartphones</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #8B0000; /* Rojo oscuro */
+            --secondary-color: #4B0082; /* Morado intenso */
+            --accent-color: #FF0000; /* Rojo brillante */
+            --text-color: #333;
+            --bg-color: #f9f9f9;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --header-bg: rgba(139, 0, 0, 0.9);
+            --footer-bg: #2a0a44;
+            --footer-text: #f9f9f9;
+            --transition: all 0.3s ease;
+            --shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            --glass-bg: rgba(255, 255, 255, 0.2);
+            --glass-border: rgba(255, 255, 255, 0.3);
+        }
+
+        .dark-mode {
+            --primary-color: lch(53.23% 104.58 40);
+            --secondary-color: lab(44.22% 85.29 -87.72);
+            --text-color: #f0f0f0;
+            --bg-color: #1a1a1a;
+            --card-bg: rgba(40, 40, 40, 0.95);
+            --header-bg: rgba(120, 20, 20, 0.95);
+            --footer-bg: #1a001a;
+            --glass-bg: rgba(0, 0, 0, 0.3);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: var(--transition);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.5s ease, color 0.5s ease;
+            border-radius: 15px;
+            margin: 10px;
+            box-shadow: 0 0 30px rgba(139, 0, 0, 0.3);
+            background-image: linear-gradient(to bottom right, #f8f9fa, #e9ecef);
+        }
+
+        .dark-mode body {
+            background-image: linear-gradient(to bottom right, #0c0c0c, #1a1a1a);
+        }
+
+        /* Header y Navegación */
+        header {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            background: var(--header-bg);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            padding: 1rem 0;
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            margin-right: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: float 3s ease-in-out infinite;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-img i {
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-left: 2rem;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+            padding: 0.5rem 0;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: white;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 0.7rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            backdrop-filter: blur(5px);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .theme-toggle i {
+            margin-right: 0.5rem;
+        }
+
+        /* Hero Section con efecto parallax */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.7), rgba(75, 0, 130, 0.7)), url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80') center/cover fixed no-repeat;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 3rem;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 1.5s ease forwards 0.5s;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.6);
+            background: linear-gradient(90deg, #fff, #e6e6e6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.8rem;
+            margin-bottom: 2.5rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Secciones */
+        section {
+            padding: 6rem 0;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease, transform 1s ease;
+            border-radius: 15px;
+            margin: 20px 0;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Sección de videos promocionales */
+        .video-section {
+            padding: 0;
+            overflow: hidden;
+            background: transparent;
+            backdrop-filter: none;
+            border: none;
+            box-shadow: none;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        .video-container video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translateX(-50%) translateY(-50%);
+            z-index: 1;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .video-overlay h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        }
+
+        .video-overlay p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        .brand-logo {
+            font-size: 5rem;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Productos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: var(--glass-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .product-img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 2rem;
+        }
+
+        .product-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Sección de Venta y Cambio */
+        .trade-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 6rem 0;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .trade-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .trade-info {
+            padding: 2rem;
+        }
+
+        .trade-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .trade-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+
+        .step-number {
+            background: white;
+            color: var(--primary-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .trade-form {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 2.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+        }
+
+        .form-input {
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+        }
+
+        textarea.form-input {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .instagram-connect {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .instagram-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .instagram-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Recomendaciones y Calificaciones */
+        .testimonials {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 6rem 0;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .testimonials .section-title {
+            -webkit-text-fill-color: white;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 1rem;
+            object-fit: cover;
+        }
+
+        .rating {
+            color: gold;
+            margin-top: 0.5rem;
+        }
+
+        /* Contacto */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-item i {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-right: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--footer-bg), #000);
+            color: var(--footer-text);
+            padding: 4rem 0 1.5rem;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+            font-size: 1.3rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .social-icon:hover {
+            transform: translateY(-8px) rotate(10deg);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-link {
+            color: var(--footer-text);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .footer-link:hover {
+            color: var(--accent-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1.1rem;
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+           100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        .float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Efectos de entrada */
+        .fade-in {
+            animation: fadeIn 1.8s ease forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.8rem;
+            }
+            
+            .video-overlay h2 {
+                font-size: 2.8rem;
+            }
+            
+            .brand-logo {
+                font-size: 4rem;
+            }
+            
+            .trade-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 80px;
+                flex-direction: column;
+                background-color: var(--card-bg);
+                width: calc(100% - 20px);
+                text-align: center;
+                transition: 0.4s;
+                box-shadow: var(--shadow);
+                padding: 2rem 0;
+                border-radius: 15px;
+                backdrop-filter: blur(10px);
+                border: 1px solid var(--glass-border);
+            }
+
+            .nav-menu.active {
+                left: 10px;
+            }
+
+            .nav-item {
+                margin: 1.5rem 0;
+            }
+
+            .hamburger {
+                display: block;
+                cursor: pointer;
+            }
+
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero p {
+                font-size: 1.3rem;
+            }
+            
+            .section-title {
+                font-size: 2.3rem;
+            }
+            
+            .logo {
+                font-size: 1.7rem;
+            }
+            
+            .video-overlay h2 {
+                font-size: 2.3rem;
+            }
+            
+            .video-overlay p {
+                font-size: 1.2rem;
+            }
+            
+            .brand-logo {
+                font-size: 3.5rem;
+            }
+        }
+
+        .hamburger {
+            display: none;
+        }
+
+        .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            transition: all 0.3s ease-in-out;
+            background-color: white;
+        }
+
+        /* Ajuste de texto en móvil */
+@media (max-width: 768px) {
+    .video-overlay h2 {
+        font-size: 1.5rem;
+    }
+    .video-overlay p {
+        font-size: 1rem;
+    }
+    .btn {
+        padding: 10px 20px;
+        font-size: 1rem;
+    }
+}
+        
+        /* Chat de WhatsApp flotante */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: var(--card-bg);
+            margin: auto;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+        }
+        
+        .close-modal {
+            color: #aaa;
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close-modal:hover {
+            color: var(--primary-color);
+        }
+        
+        /* Motor de búsqueda */
+        .search-container {
+            display: flex;
+            margin: 2rem 0;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--primary-color);
+            border-radius: 50px 0 0 50px;
+            font-size: 1rem;
+        }
+        
+        .search-btn {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 0 50px 50px 0;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Imágenes optimizadas */
+        .lazy-load {
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .lazy-load.loaded {
+            opacity: 1;
+        }
+        
+        /* Loading spinner */
+        .loader {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Mejoras de accesibilidad */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        
+        /* Mejoras para el menú móvil */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+                z-index: 101;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 0;
+                flex-direction: column;
+                background-color: var(--header-bg);
+                width: 100%;
+                height: 100vh;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding-top: 80px;
+                border-radius: 0;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-item {
+                margin: 2rem 0;
+            }
+            
+            .theme-toggle {
+                margin-top: 2rem;
+            }
+        }
+
+        /* Instrucciones para subir videos */
+        .upload-instructions {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .upload-btn {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            cursor: pointer;
+        }
+
+        .hero {
+    background-image: url("rz.jpg"); /* Tu imagen */
+    background-size: cover;   /* La imagen cubre toda la sección */
+    background-position: center; /* Centrada */
+    background-repeat: no-repeat; /* No se repita */
+    background-attachment: scroll; /* Evita problemas de parallax en móviles */
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+/* Ajuste para pantallas pequeñas */
+@media (max-width: 768px) {
+    .hero {
+        padding: 70px 15px; /* Ajusta el padding en móviles */
+        background-size: cover; /* Asegura que se ajuste */
+    }
+}
+
+    </style>
+</head>
+<body>
+    <!-- Header y Navegación -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <div class="logo-img float">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                Celulares R-z
+            </a>
+            
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#inicio" class="nav-link">Inicio</a></li>
+                <li class="nav-item"><a href="#productos" class="nav-link">Productos</a></li>
+                <li class="nav-item"><a href="#cambio" class="nav-link">Vende o Cambia</a></li>
+                <li class="nav-item"><a href="#contacto" class="nav-link">Contacto</a></li>
+                <li class="nav-item"><button class="theme-toggle" id="theme-toggle" aria-label="Cambiar modo claro/oscuro"><i class="fas fa-moon"></i> Modo Oscuro</button></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section con efecto parallax -->
+    <section id="inicio" class="hero">
+        <div class="container hero-content">
+            <h1>Celulares R-z</h1>
+            <p>Encuentra los Mejores Celulares al Mejor Precio.</p>
+            <a href="#productos" class="btn pulse">Explorar Productos</a>
+        </div>
+    </section>
+
+    <!-- Motor de búsqueda -->
+    <section>
+        <div class="container">
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Busca tu modelo favorito..." aria-label="Buscar productos">
+                <button class="search-btn" aria-label="Buscar"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Videos Promocionales - Apple -->
+<section id="marcas" class="video-section">
+    <div class="video-container">
+        <!-- Video de Apple desde un enlace -->
+        <video autoplay muted loop playsinline class="apple-video">
+            <!-- Cambia el src con tu link de video -->
+            <source src="iPhone 17 Pro Max Trailer ｜ Apple Event.mp4" type="video/mp4">
+            Tu navegador no soporta la reproducción de video.
+        </video>
+          <div class="video-overlay">
+            <div class="brand-logo">
+                <i class="fab fa-apple"></i>
+            </div>
+            <h2>iPhone 17 Pro Max</h2>
+            <a href="#productos" class="btn">Ver Modelos</a>
+        </div>
+    </div>
+</section>
+
+    <!-- Sección de Productos -->
+    <section id="productos" class="products">
+        <div class="container">
+            <h2 class="section-title">Nuestros Productos</h2>
+            <div class="products-grid">
+                <!-- Gama Alta -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="iPhone 16 Pro Max - Gama Alta" class="product-img lazy-load" loading="lazy">
+                    <div class="product-info">
+                        <h3 class="product-title">iPhone 16 Pro Max</h3>
+                        <p class="product-description">Último modelo con cámara de 108MP, 512GB de almacenamiento y pantalla Super Retina XDR.</p>
+                        <p class="product-price">Q9,500.00</p>
+                        <button class="btn" onclick="openModal('consultar', 'iPhone 16 Pro Max')">Consultar Disponibilidad</button>
+                    </div>
+                </div>
+                
+                <!-- Gama Media Alta -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1616348436168-de43ad0db179?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Samsung S23 Ultra - Gama Media Alta" class="product-img lazy-load" loading="lazy">
+                    <div class="product-info">
+                        <h3 class="product-title">Samsung S23 Ultra</h3>
+                        <p class="product-description">Excelente rendimiento con 256GB de almacenamiento, cámara de 200MP y batería de larga duración.</p>
+                        <p class="product-price">Q5,300.00</p>
+                        <button class="btn" onclick="openModal('consultar', 'Samsung S23 Ultra')">Consultar Disponibilidad</button>
+                    </div>
+                </div>
+                
+                <!-- Gama Baja -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="iPhone SE - Gama Baja" class="product-img lazy-load" loading="lazy">
+                    <div class="product-info">
+                        <h3 class="product-title">iPhone SE</h3>
+                        <p class="product-description">Perfecto para uso diario con 128GB de almacenamiento, chip A15 Bionic y pantalla Retina HD.</p>
+                        <p class="product-price">Q3,800.00</p>
+                        <button class="btn" onclick="openModal('consultar', 'iPhone SE')">Consultar Disponibilidad</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Venta y Cambio -->
+    <section id="cambio" class="trade-section">
+        <div class="container">
+            <h2 class="section-title">Vende o Cambia tu Celular</h2>
+            <div class="trade-container">
+                <div class="trade-info">
+                    <h3>¿Tienes un celular que ya no usas?</h3>
+                    <p>En Celulares R-z te ofrecemos la mejor valoración por tu dispositivo. Puedes venderlo o usarlo como parte de pago para tu próximo smartphone.</p>
+                    
+                    <div class="trade-steps">
+                        <div class="trade-step">
+                            <div class="step-number">1</div>
+                            <div>
+                                <h4>Contactános</h4>
+                                <p>Comunícate con nosotros por WhatsApp o completa el formulario.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="trade-step">
+                            <div class="step-number">2</div>
+                            <div>
+                                <h4>Envía las fotos</h4>
+                                <p>Mándanos fotos de tu dispositivo por Instagram o WhatsApp.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="trade-step">
+                            <div class="step-number">3</div>
+                            <div>
+                                <h4>Recibe tu valoración</h4>
+                                <p>Te daremos el mejor precio por tu dispositivo en 24 horas.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="trade-step">
+                            <div class="step-number">4</div>
+                            <div>
+                                <h4>¡Listo!</h4>
+                                <p>Acuerda la entrega o canjea por un nuevo dispositivo.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="trade-form">
+                    <h3>Solicita tu valoración</h3>
+                    <form id="valuation-form">
+                        <div class="form-group">
+                            <label class="form-label">Nombre completo</label>
+                            <input type="text" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Teléfono</label>
+                            <input type="tel" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Modelo del dispositivo</label>
+                            <input type="text" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Condición del dispositivo</label>
+                            <select class="form-input" required>
+                                <option value="">Selecciona una opción</option>
+                                <option value="excelente">Excelente (como nuevo)</option>
+                                <option value="bueno">Bueno (algunos rasguños)</option>
+                                <option value="regular">Regular (defectos visibles)</option>
+                                <option value="malo">Malo (pantalla rota o fallas)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Mensaje adicional</label>
+                            <textarea class="form-input"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Solicitar Valoración</button>
+                    </form>
+                    
+                    <div class="instagram-connect">
+                        <h3>¿Prefieres contactarnos por Instagram?</h3>
+                        <p>Envíanos fotos de tu dispositivo por Instagram y te daremos una valoración rápida.</p>
+                        <a href="https://www.instagram.com/rz.kxx/" class="instagram-btn" target="_blank" rel="noopener">
+                            <i class="fab fa-instagram"></i> @rz.kxx
+                        </a>
+                        <p>Al contactarnos, envía el mensaje: <em>"Hola Celulares R-z, quisiera vender o cambiar mi celular por otro"</em></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Videos Promocionales - Samsung -->
+<section id="marcas" class="video-section">
+    <div class="video-container">
+        <!-- Video de Samsung desde un enlace -->
+        <video autoplay muted loop playsinline class="samsung-video">
+            <!-- Reemplaza el src con tu link de video -->
+            <source src="Samsung Galaxy S25 Ultra Trailer Official Look Release.mp4" type="video/mp4">
+            Tu navegador no soporta la reproducción de video.
+        </video>
+
+        <!-- Overlay con información -->
+        <div class="video-overlay">
+            <div class="brand-logo">
+                <i class="fab fa-samsung"></i> <!-- Logo Samsung -->
+            </div>
+            <h2>Samsung Galaxy S25 Ultra</h2>
+            <a href="#productos" class="btn">Ver Modelos</a>
+        </div>
+    </div>
+</section>
+    <!-- Sección de Testimonios -->
+    <section id="testimonios" class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Lo que Dicen Nuestros Clientes</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Vendí mi iPhone XR y obtuve un precio justo. El proceso fue rápido y sin complicaciones. ¡Recomiendo totalmente sus servicios!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Cliente Carlos Mendoza" class="author-avatar lazy-load" loading="lazy">
+                        <div>
+                            <h4>Carlos Mendoza</h4>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Cambié mi Samsung S10 por un iPhone 13 y la experiencia fue excelente. Me orientaron para elegir el mejor equipo según mis necesidades."</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Cliente Ana Rodríguez" class="author-avatar lazy-load" loading="lazy">
+                        <div>
+                            <h4>Ana Rodríguez</h4>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"El servicio por Instagram es super eficiente. Envíe fotos de mi celular y en menos de una hora ya tenía una oferta. ¡Genial!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Cliente Javier López" class="author-avatar lazy-load" loading="lazy">
+                        <div>
+                            <h4>Javier López</h4>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto -->
+    <section id="contacto" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contáctanos</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Dirección</h3>
+                            <p>Av. Principal Agua caliente,</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Teléfono</h3>
+                            <p>+502 4338 7324</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p>info@celularesrz.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h3>Horario de Atención</h3>
+                            <p>Lunes a Sábado: 7:00AM - 8:30PM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <h3>WhatsApp</h3>
+                            <p>+502 4338 7324</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nombre</label>
+                        <input type="text" id="name" class="form-input" placeholder="Tu nombre" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" class="form-input" placeholder="Tu email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Mensaje</label>
+                        <textarea id="message" class="form-input" placeholder="Tu mensaje" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn">Enviar Mensaje</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <a href="#" class="footer-logo">Celulares R-z</a>
+                    <p>Tu tienda de confianza para comprar, vender o cambiar tu smartphone. Los mejores precios y servicio de calidad.</p>
+                    <div class="footer-social">
+                        <a href="https://www.instagram.com/rz.kxx/" class="social-icon" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/50243387324?text=Hola%20Celulares%20R-z,%20quisiera%20vender%20o%20cambiar%20mi%20celular%20por%20otro" class="social-icon" aria-label="WhatsApp" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3>Enlaces Rápidos</h3>
+                    <div class="footer-links">
+                        <a href="#inicio" class="footer-link">Inicio</a>
+                        <a href="#productos" class="footer-link">Productos</a>
+                        <a href="#marcas" class="footer-link">Marcas</a>
+                        <a href="#cambio" class="footer-link">Vende o Cambia</a>
+                        <a href="#testimonios" class="footer-link">Reseñas</a>
+                        <a href="#contacto" class="footer-link">Contacto</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3>Newsletter</h3>
+                    <p>Suscríbete para recibir ofertas exclusivas</p>
+                    <form id="newsletter-form">
+                        <div class="form-group">
+                            <input type="email" class="form-input" placeholder="Tu email" required aria-label="Email para newsletter">
+                        </div>
+                        <button type="submit" class="btn">Suscribirse</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Celulares R-z. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón flotante de WhatsApp -->
+    <a href="https://wa.me/50243387324?text=Hola%20Celulares%20R-z,%20quisiera%20vender%20o%20cambiar%20mi%20celular%20por%20otro" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Modal para consultas -->
+    <div id="consultModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('consultar')">&times;</span>
+            <h2>Consultar Disponibilidad</h2>
+            <form id="consultForm">
+                <div class="form-group">
+                    <label>Nombre completo</label>
+                    <input type="text" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label>Teléfono</label>
+                    <input type="tel" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label>Producto de interés</label>
+                    <input type="text" class="form-input" id="product-interest" required>
+                </div>
+                <div class="form-group">
+                    <label>Mensaje</label>
+                    <textarea class="form-input" required></textarea>
+                </div>
+                <button type="submit" class="btn">Enviar Consulta</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Toggle del modo oscuro/claro
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.className = 'fas fa-sun';
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i> Modo Claro';
+                // Efecto de transición para el modo oscuro
+                document.body.style.transition = 'background-color 0.8s ease, color 0.8s ease';
+            } else {
+                themeIcon.className = 'fas fa-moon';
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i> Modo Oscuro';
+            }
+            
+            // Guardar preferencia
+            localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+        });
+
+        // Cargar preferencia de modo oscuro
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark-mode');
+            themeIcon.className = 'fas fa-sun';
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i> Modo Claro';
+        }
+
+        // Animación al hacer scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Menú hamburguesa para móviles
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+            
+            // Efecto de animación para el menú
+            if (navMenu.classList.contains('active')) {
+                navMenu.style.animation = 'fadeIn 0.5s ease forwards';
+            }
+        });
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Efecto de desplazamiento suave para los enlaces
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Funciones para el modal
+        function openModal(type, productName = '') {
+            if (productName) {
+                document.getElementById('product-interest').value = productName;
+            }
+            document.getElementById('consultModal').style.display = 'flex';
+        }
+
+        function closeModal(type) {
+            document.getElementById('consultModal').style.display = 'none';
+        }
+
+        // Cerrar modal al hacer clic fuera del contenido
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('consultModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Formulario de valoración
+        document.getElementById('valuation-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const phoneNumber = "50243387324";
+            const message = "Hola, solicito una valoración para mi dispositivo: " + 
+                            this.elements[2].value + ". Condición: " + this.elements[3].value;
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            
+            window.open(whatsappURL, '_blank');
+            this.reset();
+        });
+
+        // Formulario de contacto
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const phoneNumber = "50243387324";
+            const message = "Nuevo mensaje de contacto de: " + this.elements[0].value + 
+                            " - " + this.elements[1].value + ". Mensaje: " + this.elements[2].value;
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            
+            window.open(whatsappURL, '_blank');
+            this.reset();
+        });
+
+        // Formulario de consulta
+        document.getElementById('consultForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const phoneNumber = "50243387324";
+            const message = "Consulta sobre: " + this.elements[2].value + 
+                            " de: " + this.elements[0].value + " (Tel: " + this.elements[1].value + 
+                            "). Mensaje: " + this.elements[3].value;
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            
+            window.open(whatsappURL, '_blank');
+            this.reset();
+            closeModal('consultar');
+        });
+
+        // Formulario de newsletter
+        document.getElementById('newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Gracias por suscribirte a nuestro newsletter!');
+            this.reset();
+        });
+
+        // Lazy loading para imágenes
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animación de entrada para la página
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 1s ease';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+            
+            // Lazy loading para imágenes
+            const lazyImages = document.querySelectorAll('.lazy-load');
+            
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.classList.add('loaded');
+                        imageObserver.unobserve(img);
+                    }
+                });
+            });
+            
+            lazyImages.forEach(img => {
+                imageObserver.observe(img);
+            });
+            
+            // Animación para elementos específicos
+            const animatedElements = document.querySelectorAll('.product-card, .testimonial-card, .contact-item, .trade-step');
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            });
+            
+            const elementObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            animatedElements.forEach(el => {
+                elementObserver.observe(el);
+            });
+        });
+
+        // Efecto de sonido al interactuar (opcional)
+        const buttons = document.querySelectorAll('.btn, .theme-toggle, .social-icon');
+        buttons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Efecto visual de click
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+        });
+
+        // Mejorar la navegación móvil
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+
+        // Manejo de carga de videos
+        document.getElementById('apple-video-upload').addEventListener('change', function(e) {
+            handleVideoUpload(e, 'apple');
+        });
+
+        document.getElementById('samsung-video-upload').addEventListener('change', function(e) {
+            handleVideoUpload(e, 'samsung');
+        });
+
+        document.getElementById('xiaomi-video-upload').addEventListener('change', function(e) {
+            handleVideoUpload(e, 'xiaomi');
+        });
+
+        function handleVideoUpload(event, brand) {
+            const file = event.target.files[0];
+            if (file) {
+                const videoURL = URL.createObjectURL(file);
+                alert(`Video para ${brand} cargado correctamente. Para una implementación real, deberías subir este video a un servidor y usar la URL permanente.`);
+                // En una implementación real, aquí subirías el video a tu servidor
+                // y actualizarías la fuente del video con la URL permanente
+            }
+        }
+    </script>
+</body>
+</html>
